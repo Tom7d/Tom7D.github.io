@@ -3,9 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Portfólio do Tom, vibe coder: bots, apps e jogos criados com IA.">
-<title>Portfólio do Tom</title>
-<meta name="author" content="Feito por Tom · Tom7D">
+<meta name="description" content="Tom7D, vibe coder: crio bots de Discord, sistemas web, sites e automações com IA. Peça um orçamento.">
+<title>Tom7D · Vibe coder</title>
+<meta name="author" content="Tom7D">
+<link rel="canonical" href="https://tom7d.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tom7D">
+<meta property="og:title" content="Tom7D · Vibe coder">
+<meta property="og:description" content="Crio bots de Discord, sistemas web, sites e automações com IA. Peça um orçamento.">
+<meta property="og:url" content="https://tom7d.github.io/">
+<meta property="og:image" content="https://tom7d.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tom7D · Vibe coder">
+<meta name="twitter:description" content="Crio bots de Discord, sistemas web, sites e automações com IA.">
+<meta name="twitter:image" content="https://tom7d.github.io/og.png">
+<link rel="artifact-thumbnail" href="og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +32,7 @@
    LAYOUT laptop: esfera centralizada atrás do título; seção de vídeo fixa que cresce/encolhe; projetos em grade; celular: tudo empilhado */
 :root{--bg:#05070c;--ink:#eef3ff;--soft:#9aa3b8;--blue:#3d7bff;--ice:#9fe7ff;--coral:#ff6b57;--glass:rgba(255,255,255,.04);--edge:rgba(255,255,255,.12);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
 a{color:inherit}
@@ -268,6 +283,37 @@ button.cd:disabled{cursor:default}
   </div>
 </div>
 
+<div class="janela" id="janelaClip" hidden role="dialog" aria-modal="true" aria-label="Clipador de Live, demonstração">
+  <style>
+  #janelaClip .win{max-width:560px}
+  .cd-ao{display:flex;align-items:center;gap:10px;color:#ff5a4e;font-weight:700;font-size:14px}
+  .cd-ao i{width:10px;height:10px;border-radius:50%;background:#ff5a4e;box-shadow:0 0 10px #ff5a4e;animation:cdblink 1.4s infinite}
+  @keyframes cdblink{50%{opacity:.3}}
+  .cd-timer{font-family:Unbounded,sans-serif;font-size:34px;margin:6px 0 2px}
+  .cd-sub{color:var(--soft);font-size:13px;margin-bottom:16px}
+  #cdBtn{display:block;width:100%;min-height:120px;border:0;border-radius:20px;background:radial-gradient(circle at 30% 30%,#ff6b7f,#ff3d57);color:#fff;font-family:Unbounded,sans-serif;font-size:36px;cursor:pointer;transition:transform .1s}
+  #cdBtn:active{transform:scale(.97)}
+  .cd-hint{color:var(--soft);font-size:13px;text-align:center;margin:10px 0 4px}
+  .cd-lista{list-style:none;padding:0;margin:14px 0 0;max-height:190px;overflow:auto}
+  .cd-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--edge)}
+  .cd-item b{font-family:Unbounded,sans-serif;font-size:15px;white-space:nowrap}
+  .cd-item small{color:var(--soft);display:block}
+  .cd-item .baixar{margin-left:auto;font-size:13px;font-weight:700;color:#4dff9a;border:1px solid rgba(77,255,154,.4);border-radius:8px;padding:5px 10px}
+  .cd-vazio{color:var(--soft);text-align:center;padding:16px 0;font-size:14px}
+  </style>
+  <div class="win">
+    <div class="win-top"><b>Clipador de Live · demo</b><button class="win-x" type="button" id="cdFechar" aria-label="Fechar">×</button></div>
+    <div class="win-body" style="padding:clamp(18px,3vw,26px);background:#0b101d;overflow:auto">
+      <div class="cd-ao"><i></i>AO VIVO</div>
+      <div class="cd-timer" id="cdTimer">00:00:00</div>
+      <div class="cd-sub">Exemplo de live. Aperte CLIPAR nos melhores momentos; depois o sistema baixa só esses trechos.</div>
+      <button id="cdBtn" type="button">CLIPAR</button>
+      <div class="cd-hint">Pega 60s antes e 30s depois do clique</div>
+      <ol class="cd-lista" id="cdLista"></ol>
+    </div>
+  </div>
+</div>
+
 <footer class="band"><div class="in"><span id="cred">Feito por Tom · Tom7D</span> · © 2026</div></footer>
 
 <script>
@@ -276,7 +322,7 @@ const P=[
  {t:"Kronix",a:1,s:"ok",c:"#3d7bff",d:"Bot de Discord com sistema de pontos, bate-ponto por horas em call, ausências e moderação, tudo configurável por um painel com botões.",f:["Pontos com ranking por semana e mês, histórico e botão Desfazer","Cargos automáticos por pontos, até 10 níveis","Bate-ponto por horas em calls liberadas, que também viram pontos","Sistema de ausências com aprovação dos responsáveis","Mute temporário, verificação de membros e alertas de erro","Painel /config com três níveis de cargo de controle"],x:["discord.js","SQLite","Square Cloud"],l:"https://github.com/Tom7D/kronix"},
  {t:"Pif da Mesa",a:2,demo:1,s:"ok",c:"#4dff9a",d:"App Android pra organizar partidas de Pif com os amigos. O celular vira a mesa, registra as rodadas e só anota os valores.",f:["Mesa no celular com as regras da casa","Rodízio de quem abre e histórico das rodadas","Modo treino com cartas de verdade contra robôs","APK gerado pelo GitHub Actions"],x:["React","Android","GitHub Actions"],l:"https://github.com/Tom7D/Pif"},
  {t:"Nina, assistente na Alexa",a:3,s:"ok",c:"#9fe7ff",d:"Assistente pessoal que conversa pela Alexa e manda avisos no celular. Ela pergunta a escala do trabalho e agenda os avisos sozinha.",f:["Pergunta a escala do trabalho e entende a resposta com IA","Avisa antes do turno, com previsão do tempo","Fala pela Alexa em casa e manda pro celular quando você sai","Alongamentos guiados por voz, hábitos e contas","Custo zero, roda nos planos grátis"],x:["Alexa","Gemini","Apps Script"],l:"https://github.com/Tom7D/nina-assistente"},
- {t:"Clipador de Live",a:5,s:"dev",c:"#ff8fd1",d:"Marque os melhores momentos durante a live e baixe só esses trechos do YouTube depois, já cortados em MP4.",f:["Botão CLIPAR no PC e no celular (atalho C)","Streamer e moderadores clipam juntos, com senha","Escolhe quantos segundos antes e depois","Baixa só os trechos, sem baixar a live inteira","Em breve: IA sugerindo os melhores momentos"],x:["Node.js","yt-dlp","ffmpeg"],l:"https://github.com/Tom7D/clipador-de-live"}
+ {t:"Clipador de Live",a:5,s:"dev",c:"#ff8fd1",d:"Marque os melhores momentos durante a live e baixe só esses trechos do YouTube depois, já cortados em MP4.",f:["Botão CLIPAR no PC e no celular (atalho C)","Streamer e moderadores clipam juntos, com senha","Escolhe quantos segundos antes e depois","Baixa só os trechos, sem baixar a live inteira","Em breve: IA sugerindo os melhores momentos"],x:["Node.js","yt-dlp","ffmpeg"],demo2:1,l:"https://github.com/Tom7D/clipador-de-live"}
 ];
 const S={ok:["Concluído","t-ok"],dev:["Em andamento","t-dev"],plan:["Planejado","t-plan"]};
 // marca d'agua: os projetos so aparecem se o credito do rodape estiver intacto
@@ -284,7 +330,7 @@ const credEl=document.getElementById("cred");
 const sig=[...(credEl?credEl.textContent.trim():"")].reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))>>>0,7);
 const ok=sig===1998168921;
 const grid=document.getElementById("grid");
-grid.innerHTML=ok?P.map((p,i)=>`<article class="card rv" style="--c:${p.c};transition-delay:${(i%2)*.1}s"><canvas class="viz" data-i="${i}" aria-hidden="true"></canvas><div class="top"><span class="n">0${i+1}</span><span class="tag ${S[p.s][1]}">${S[p.s][0]}</span></div><h3>${p.t}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul><div class="chips">${p.x.map(x=>`<span>${x}</span>`).join("")}</div>${p.demo?`<button class="demoBtn" type="button" id="abrirTreino">Jogar o treino</button>`:""}${p.l?`<a class="more" href="${p.l}">Ver o código →</a>`:""}</article>`).join(""):`<div class="lock">Este site foi criado por Tom (Tom7D). Os créditos foram removidos, então os projetos não carregam.</div>`;
+grid.innerHTML=ok?P.map((p,i)=>`<article class="card rv" style="--c:${p.c};transition-delay:${(i%2)*.1}s"><canvas class="viz" data-i="${i}" aria-hidden="true"></canvas><div class="top"><span class="n">0${i+1}</span><span class="tag ${S[p.s][1]}">${S[p.s][0]}</span></div><h3>${p.t}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul><div class="chips">${p.x.map(x=>`<span>${x}</span>`).join("")}</div>${p.demo?`<button class="demoBtn" type="button" id="abrirTreino">Jogar o treino</button>`:""}${p.demo2?`<button class="demoBtn" type="button" id="abrirClip">Ver demo</button>`:""}${p.l?`<a class="more" href="${p.l}">Ver o código →</a>`:""}</article>`).join(""):`<div class="lock">Este site foi criado por Tom (Tom7D). Os créditos foram removidos, então os projetos não carregam.</div>`;
 // aparecer ao rolar
 const rvs=document.querySelectorAll(".rv");
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});rvs.forEach(el=>io.observe(el))}else rvs.forEach(el=>el.classList.add("on"));
@@ -369,6 +415,25 @@ form?.addEventListener("submit",async(e)=>{
 });
 const cp=document.getElementById("copiarDc");
 if(cp){const orig=cp.innerHTML;cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("tom7d");cp.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';cp.style.color="#4dff9a";setTimeout(()=>{cp.innerHTML=orig;cp.style.color="";},1500);}catch(_){cp.title="nick: tom7d";}});}
+
+// Demo do Clipador: simula uma live e a marcação de clipes (tudo no navegador).
+const jc=document.getElementById("janelaClip");
+if(jc){
+  const fmt=(s)=>[s/3600,(s%3600)/60,s%60].map(n=>String(Math.floor(n)).padStart(2,"0")).join(":");
+  const notas=["jogada insana","momento engraçado","susto no jogo","chat foi à loucura","vitória épica","reação do mano"];
+  let t=12*60+34, timer=null, clipes=[];
+  const elT=document.getElementById("cdTimer"), elL=document.getElementById("cdLista");
+  function desenha(){
+    elL.innerHTML=clipes.length?clipes.map(c=>`<li class="cd-item"><b>${fmt(c)}</b><small>−60s / +30s · ${notas[(c)%notas.length]}</small><span class="baixar">Baixar</span></li>`).join(""):'<li class="cd-vazio">Nenhum clipe ainda. Aperte CLIPAR!</li>';
+  }
+  function abre(){jc.hidden=false;document.body.style.overflow="hidden";if(!timer)timer=setInterval(()=>{t++;elT.textContent=fmt(t);},1000);elT.textContent=fmt(t);desenha();document.getElementById("cdFechar").focus();}
+  function fecha(){jc.hidden=true;document.body.style.overflow="";clearInterval(timer);timer=null;}
+  document.getElementById("abrirClip")?.addEventListener("click",abre);
+  document.getElementById("cdFechar").addEventListener("click",fecha);
+  jc.addEventListener("click",e=>{if(e.target===jc)fecha();});
+  document.getElementById("cdBtn").addEventListener("click",()=>{clipes.unshift(t);if(clipes.length>8)clipes.pop();const b=document.getElementById("cdBtn");b.textContent="CLIPE MARCADO!";setTimeout(()=>b.textContent="CLIPAR",700);desenha();});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!jc.hidden)fecha();});
+}
 }
 </script>
 
