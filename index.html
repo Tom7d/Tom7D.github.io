@@ -193,38 +193,42 @@ button.cd:disabled{cursor:default}
 .soc{display:inline-flex;align-items:center;color:var(--soft);text-decoration:none;background:none;border:0;padding:4px;cursor:pointer;transition:color .2s}
 .soc:hover{color:var(--ink)}
 .soc svg{width:22px;height:22px;fill:currentColor}
+.lang{display:inline-flex;gap:2px;border:1px solid var(--edge);border-radius:999px;padding:3px}
+.lang button{font:inherit;font-weight:700;font-size:13px;color:var(--soft);background:none;border:0;border-radius:999px;padding:5px 10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ice);color:var(--bg)}
 @media(max-width:640px){.servgrid,.passos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <nav>
-  <a class="logo" href="#topo">Tom.dev</a>
-  <a href="#projetos">Projetos</a>
-  <a href="#servicos">Serviços</a>
-  <a href="#contato">Contato</a>
-  <button id="snd" type="button" aria-pressed="false"><span class="bars"><b></b><b></b><b></b></span><span id="sndTxt">Som de fundo</span></button>
+  <a class="logo" href="#topo">Tom7D</a>
+  <a href="#projetos" data-k="navproj">Projetos</a>
+  <a href="#servicos" data-k="navserv">Serviços</a>
+  <a href="#contato" data-k="navcont">Contato</a>
+  <div class="lang" id="lang"><button type="button" data-l="pt">PT</button><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
+  <button id="snd" type="button" aria-pressed="false"><span class="bars"><b></b><b></b><b></b></span><span id="sndTxt" data-k="som">Som de fundo</span></button>
 </nav>
 
 <canvas id="orb" aria-hidden="true"></canvas>
 <section class="hero band" id="topo">
   <div class="txt">
-    <div class="status"><i></i>Online · criando com IA</div>
+    <div class="status"><i></i><span data-k="herostatus">Online · criando com IA</span></div>
     <h1>Tom, vibe coder</h1>
-    <p>Eu transformo ideias em jogos, bots e apps conversando com IA. Descrevo, testo, corrijo e repito até funcionar de verdade.</p>
+    <p data-k="herop">Eu transformo ideias em jogos, bots e apps conversando com IA. Descrevo, testo, corrijo e repito até funcionar de verdade.</p>
     <div class="cta">
-      <a class="btn main" href="#projetos">Ver projetos</a>
+      <a class="btn main" href="#projetos" data-k="herover">Ver projetos</a>
       <a class="btn" href="https://github.com/Tom7D">GitHub</a>
     </div>
   </div>
-  <div class="hint">Role pra baixo ↓</div>
+  <div class="hint" data-k="herohint">Role pra baixo ↓</div>
 </section>
 
 <section class="band" id="projetos">
   <div class="in">
     <div class="head rv">
-      <h2>Projetos</h2>
-      <p>Bots de Discord, apps e ferramentas, todos criados com IA.</p>
+      <h2 data-k="projh">Projetos</h2>
+      <p data-k="projp">Bots de Discord, apps e ferramentas, todos criados com IA.</p>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -232,19 +236,19 @@ button.cd:disabled{cursor:default}
 
 <section class="band" id="servicos">
   <div class="in">
-    <div class="head rv"><h2>Serviços</h2><p>Crio sistemas sob medida com IA. Me conta a ideia e eu monto.</p></div>
+    <div class="head rv"><h2 data-k="servh">Serviços</h2><p data-k="servp">Crio sistemas sob medida com IA. Me conta a ideia e eu monto.</p></div>
     <div class="servgrid">
-      <div class="serv rv"><h3>Bots de Discord</h3><p>Pontos, bate-ponto, ranking, moderação, ausências e painel de configuração.</p></div>
-      <div class="serv rv"><h3>Sistemas web</h3><p>Painéis, agendamentos, controles e ferramentas sob medida, que rodam no navegador.</p></div>
-      <div class="serv rv"><h3>Sites e portfólios</h3><p>Páginas com animações e identidade própria, como esta.</p></div>
-      <div class="serv rv"><h3>Automações</h3><p>Lembretes, avisos no celular e integrações com Alexa, planilhas e outros apps.</p></div>
+      <div class="serv rv"><h3 data-k="s1t">Bots de Discord</h3><p data-k="s1d">Pontos, bate-ponto, ranking, moderação, ausências e painel de configuração.</p></div>
+      <div class="serv rv"><h3 data-k="s2t">Sistemas web</h3><p data-k="s2d">Painéis, agendamentos, controles e ferramentas sob medida, que rodam no navegador.</p></div>
+      <div class="serv rv"><h3 data-k="s3t">Sites e portfólios</h3><p data-k="s3d">Páginas com animações e identidade própria, como esta.</p></div>
+      <div class="serv rv"><h3 data-k="s4t">Automações</h3><p data-k="s4d">Lembretes, avisos no celular e integrações com Alexa, planilhas e outros apps.</p></div>
     </div>
-    <div class="head rv"><h2 style="font-size:clamp(22px,3vw,30px)">Como funciona</h2></div>
+    <div class="head rv"><h2 style="font-size:clamp(22px,3vw,30px)" data-k="como">Como funciona</h2></div>
     <div class="passos">
-      <div class="passo rv"><b>Você conta a ideia</b><span>Pelo formulário aqui embaixo ou pelo Discord.</span></div>
-      <div class="passo rv"><b>Combinamos</b><span>Eu passo o orçamento e o prazo. Tudo é negociável.</span></div>
-      <div class="passo rv"><b>Desenvolvo</b><span>E mostro antes de entregar, pra ajustar o que precisar.</span></div>
-      <div class="passo rv"><b>Entrego</b><span>Com suporte nos primeiros dias.</span></div>
+      <div class="passo rv"><b data-k="p1t">Você conta a ideia</b><span data-k="p1d">Pelo formulário aqui embaixo ou pelo Discord.</span></div>
+      <div class="passo rv"><b data-k="p2t">Combinamos</b><span data-k="p2d">Eu passo o orçamento e o prazo. Tudo é negociável.</span></div>
+      <div class="passo rv"><b data-k="p3t">Desenvolvo</b><span data-k="p3d">E mostro antes de entregar, pra ajustar o que precisar.</span></div>
+      <div class="passo rv"><b data-k="p4t">Entrego</b><span data-k="p4d">Com suporte nos primeiros dias.</span></div>
     </div>
   </div>
 </section>
@@ -252,8 +256,8 @@ button.cd:disabled{cursor:default}
 <section class="contact band" id="contato">
   <div class="in rv">
     <div>
-      <h2>Pedir orçamento</h2>
-      <p style="color:var(--soft);max-width:30em">Tem uma ideia de jogo, bot de Discord, sistema ou site? Preencha ao lado ou me chame no Discord. Cada projeto tem um orçamento próprio, combinado com você.</p>
+      <h2 data-k="conth">Pedir orçamento</h2>
+      <p data-k="contp" style="color:var(--soft);max-width:30em">Tem uma ideia de jogo, bot de Discord, sistema ou site? Preencha ao lado ou me chame no Discord. Cada projeto tem um orçamento próprio, combinado com você.</p>
       <div class="social" style="margin-top:16px">
         <a class="soc" href="https://github.com/Tom7D" target="_blank" rel="noopener" aria-label="GitHub: Tom7D" title="GitHub: Tom7D">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -267,10 +271,11 @@ button.cd:disabled{cursor:default}
       </div>
     </div>
     <form class="form" id="form" action="https://formspree.io/f/mljneone" method="POST">
-      <div><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" required maxlength="80"></div>
-      <div><label for="f-contato">Seu contato (Discord, e-mail...)</label><input id="f-contato" name="contato" required maxlength="120"></div>
-      <div><label for="f-msg">O que você precisa?</label><textarea id="f-msg" name="mensagem" required maxlength="2000"></textarea></div>
-      <button type="submit">Enviar pedido</button>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+      <div><label for="f-nome" data-k="fnome">Seu nome</label><input id="f-nome" name="nome" required maxlength="80"></div>
+      <div><label for="f-contato" data-k="fcontato">Seu contato (Discord, e-mail...)</label><input id="f-contato" name="contato" required maxlength="120"></div>
+      <div><label for="f-msg" data-k="fmsg">O que você precisa?</label><textarea id="f-msg" name="mensagem" required maxlength="2000"></textarea></div>
+      <button type="submit" id="formBtn" data-k="fbtn">Enviar pedido</button>
       <p class="ok" id="formOk" hidden>Mensagem enviada! Logo eu respondo. Se preferir, me chame no Discord: tom7d.</p>
     </form>
   </div>
@@ -288,18 +293,39 @@ button.cd:disabled{cursor:default}
 <script>
 {
 const P=[
- {t:"Kronix",a:1,s:"ok",c:"#3d7bff",d:"Bot de Discord com sistema de pontos, bate-ponto por horas em call, ausências e moderação, tudo configurável por um painel com botões.",f:["Pontos com ranking por semana e mês, histórico e botão Desfazer","Cargos automáticos por pontos, até 10 níveis","Bate-ponto por horas em calls liberadas, que também viram pontos","Sistema de ausências com aprovação dos responsáveis","Mute temporário, verificação de membros e alertas de erro","Painel /config com três níveis de cargo de controle"],x:["discord.js","SQLite","Square Cloud"],l:"https://github.com/Tom7D/kronix"},
- {t:"Pif da Mesa",a:2,demo:1,s:"ok",c:"#4dff9a",d:"App Android pra organizar partidas de Pif com os amigos. O celular vira a mesa, registra as rodadas e só anota os valores.",f:["Mesa no celular com as regras da casa","Rodízio de quem abre e histórico das rodadas","Modo treino com cartas de verdade contra robôs","APK gerado pelo GitHub Actions"],x:["React","Android","GitHub Actions"],l:"https://github.com/Tom7D/Pif"},
- {t:"Nina, assistente na Alexa",a:3,s:"ok",c:"#9fe7ff",d:"Assistente pessoal que conversa pela Alexa e manda avisos no celular. Ela pergunta a escala do trabalho e agenda os avisos sozinha.",f:["Pergunta a escala do trabalho e entende a resposta com IA","Avisa antes do turno, com previsão do tempo","Fala pela Alexa em casa e manda pro celular quando você sai","Alongamentos guiados por voz, hábitos e contas","Custo zero, roda nos planos grátis"],x:["Alexa","Gemini","Apps Script"],l:"https://github.com/Tom7D/nina-assistente"},
- {t:"Clipador de Live",a:5,s:"ok",c:"#ff8fd1",d:"Marque os melhores momentos durante a live e baixe só esses trechos do YouTube depois, já cortados em MP4.",f:["Botão CLIPAR no PC e no celular (atalho C)","Streamer e moderadores clipam juntos, com senha","Escolhe quantos segundos antes e depois","Baixa só os trechos, sem baixar a live inteira","Em breve: IA sugerindo os melhores momentos"],x:["Node.js","yt-dlp","ffmpeg"],l:"https://github.com/Tom7D/clipador-de-live"}
+ {t:{pt:"Kronix",en:"Kronix",es:"Kronix"},a:1,s:"ok",c:"#3d7bff",
+  d:{pt:"Bot de Discord com sistema de pontos, bate-ponto por horas em call, ausências e moderação, tudo configurável por um painel com botões.",en:"Discord bot with a points system, call-time clock-in, absences and moderation, all configurable from a button panel.",es:"Bot de Discord con sistema de puntos, fichaje por horas en llamada, ausencias y moderación, todo configurable desde un panel con botones."},
+  f:{pt:["Pontos com ranking por semana e mês, histórico e botão Desfazer","Cargos automáticos por pontos, até 10 níveis","Bate-ponto por horas em calls liberadas, que também viram pontos","Sistema de ausências com aprovação dos responsáveis","Mute temporário, verificação de membros e alertas de erro","Painel /config com três níveis de cargo de controle"],en:["Points with weekly and monthly ranking, history and an Undo button","Automatic roles by points, up to 10 tiers","Call-time clock-in on allowed calls, which also turns into points","Absence system with approval by the leads","Temporary mute, member verification and error alerts","/config panel with three levels of control roles"],es:["Puntos con ranking semanal y mensual, historial y botón Deshacer","Roles automáticos por puntos, hasta 10 niveles","Fichaje por horas en llamadas permitidas, que también dan puntos","Sistema de ausencias con aprobación de los responsables","Silencio temporal, verificación de miembros y alertas de error","Panel /config con tres niveles de rol de control"]},
+  x:["discord.js","SQLite","Square Cloud"],l:"https://github.com/Tom7D/kronix"},
+ {t:{pt:"Pif da Mesa",en:"Pif da Mesa",es:"Pif da Mesa"},a:2,demo:1,s:"ok",c:"#4dff9a",
+  d:{pt:"App Android pra organizar partidas de Pif com os amigos. O celular vira a mesa, registra as rodadas e só anota os valores.",en:"Android app to organize Pif card games with friends. The phone becomes the table, logs the rounds and only records the amounts.",es:"App Android para organizar partidas de Pif con los amigos. El móvil se vuelve la mesa, registra las rondas y solo anota los valores."},
+  f:{pt:["Mesa no celular com as regras da casa","Rodízio de quem abre e histórico das rodadas","Modo treino com cartas de verdade contra robôs","APK gerado pelo GitHub Actions"],en:["Table on the phone with the house rules","Rotating dealer and round history","Training mode with real cards against bots","APK built by GitHub Actions"],es:["Mesa en el móvil con las reglas de la casa","Turno rotativo de reparto e historial de rondas","Modo entrenamiento con cartas reales contra bots","APK generado por GitHub Actions"]},
+  x:["React","Android","GitHub Actions"],l:"https://github.com/Tom7D/Pif"},
+ {t:{pt:"Nina, assistente na Alexa",en:"Nina, Alexa assistant",es:"Nina, asistente en Alexa"},a:3,s:"ok",c:"#9fe7ff",
+  d:{pt:"Assistente pessoal que conversa pela Alexa e manda avisos no celular. Ela pergunta a escala do trabalho e agenda os avisos sozinha.",en:"Personal assistant that talks through Alexa and sends phone alerts. It asks for your work schedule and schedules the reminders by itself.",es:"Asistente personal que habla por Alexa y manda avisos al móvil. Pregunta tu horario de trabajo y programa los avisos sola."},
+  f:{pt:["Pergunta a escala do trabalho e entende a resposta com IA","Avisa antes do turno, com previsão do tempo","Fala pela Alexa em casa e manda pro celular quando você sai","Alongamentos guiados por voz, hábitos e contas","Custo zero, roda nos planos grátis"],en:["Asks your work schedule and understands the reply with AI","Warns you before the shift, with the weather forecast","Speaks through Alexa at home and texts your phone when you leave","Voice-guided stretches, habits and bills","Zero cost, runs on free plans"],es:["Pregunta tu horario y entiende la respuesta con IA","Avisa antes del turno, con el pronóstico del tiempo","Habla por Alexa en casa y avisa al móvil cuando sales","Estiramientos guiados por voz, hábitos y cuentas","Costo cero, funciona en los planes gratis"]},
+  x:["Alexa","Gemini","Apps Script"],l:"https://github.com/Tom7D/nina-assistente"},
+ {t:{pt:"Clipador de Live",en:"Live Clipper",es:"Clipador de Live"},a:5,s:"ok",c:"#ff8fd1",
+  d:{pt:"Marque os melhores momentos durante a live e baixe só esses trechos do YouTube depois, já cortados em MP4.",en:"Mark the best moments during the live and later download only those clips from YouTube, already cut to MP4.",es:"Marca los mejores momentos durante el directo y luego descarga solo esos trozos de YouTube, ya cortados en MP4."},
+  f:{pt:["Botão CLIPAR no PC e no celular (atalho C)","Streamer e moderadores clipam juntos, com senha","Escolhe quantos segundos antes e depois","Baixa só os trechos, sem baixar a live inteira","Em breve: IA sugerindo os melhores momentos"],en:["CLIP button on PC and phone (shortcut C)","Streamer and mods clip together, with a password","Choose how many seconds before and after","Downloads only the clips, not the whole live","Coming soon: AI suggesting the best moments"],es:["Botón CLIPAR en PC y móvil (atajo C)","El streamer y los moderadores clipan juntos, con contraseña","Elige cuántos segundos antes y después","Descarga solo los trozos, no el directo entero","Pronto: IA sugiriendo los mejores momentos"]},
+  x:["Node.js","yt-dlp","ffmpeg"],l:"https://github.com/Tom7D/clipador-de-live"}
 ];
-const S={ok:["Concluído","t-ok"],dev:["Em andamento","t-dev"],plan:["Planejado","t-plan"]};
+const SC={ok:"t-ok",dev:"t-dev",plan:"t-plan"};
+const T={
+ pt:{navproj:"Projetos",navserv:"Serviços",navcont:"Contato",som:"Som de fundo",somon:"Som ligado",somerr:"Som indisponível",herostatus:"Online · criando com IA",herop:"Eu transformo ideias em jogos, bots e apps conversando com IA. Descrevo, testo, corrijo e repito até funcionar de verdade.",herover:"Ver projetos",herohint:"Role pra baixo ↓",projh:"Projetos",projp:"Bots de Discord, apps e ferramentas, todos criados com IA.",servh:"Serviços",servp:"Crio sistemas sob medida com IA. Me conta a ideia e eu monto.",s1t:"Bots de Discord",s1d:"Pontos, bate-ponto, ranking, moderação, ausências e painel de configuração.",s2t:"Sistemas web",s2d:"Painéis, agendamentos, controles e ferramentas sob medida, que rodam no navegador.",s3t:"Sites e portfólios",s3d:"Páginas com animações e identidade própria, como esta.",s4t:"Automações",s4d:"Lembretes, avisos no celular e integrações com Alexa, planilhas e outros apps.",como:"Como funciona",p1t:"Você conta a ideia",p1d:"Pelo formulário aqui embaixo ou pelo Discord.",p2t:"Combinamos",p2d:"Eu passo o orçamento e o prazo. Tudo é negociável.",p3t:"Desenvolvo",p3d:"E mostro antes de entregar, pra ajustar o que precisar.",p4t:"Entrego",p4d:"Com suporte nos primeiros dias.",conth:"Pedir orçamento",contp:"Tem uma ideia de jogo, bot de Discord, sistema ou site? Preencha ao lado ou me chame no Discord. Cada projeto tem um orçamento próprio, combinado com você.",fnome:"Seu nome",fcontato:"Seu contato (Discord, e-mail...)",fmsg:"O que você precisa?",fbtn:"Enviar pedido",fsending:"Enviando...",fsent:"Enviado",fok:"Mensagem enviada! Logo eu respondo. Se preferir, me chame no Discord: tom7d.",ffail:"Não consegui enviar agora. Me chame no Discord: tom7d.",st_ok:"Concluído",st_dev:"Em andamento",st_plan:"Planejado",treino:"Jogar o treino",vercod:"Ver o código →",lock:"Este site foi criado por Tom (Tom7D). Os créditos foram removidos, então os projetos não carregam."},
+ en:{navproj:"Projects",navserv:"Services",navcont:"Contact",som:"Background sound",somon:"Sound on",somerr:"Sound unavailable",herostatus:"Online · building with AI",herop:"I turn ideas into games, bots and apps by talking to AI. I describe, test, fix and repeat until it really works.",herover:"See projects",herohint:"Scroll down ↓",projh:"Projects",projp:"Discord bots, apps and tools, all built with AI.",servh:"Services",servp:"I build custom systems with AI. Tell me the idea and I'll make it.",s1t:"Discord bots",s1d:"Points, clock-in, ranking, moderation, absences and a config panel.",s2t:"Web systems",s2d:"Dashboards, scheduling, controls and custom tools that run in the browser.",s3t:"Websites & portfolios",s3d:"Pages with animations and their own identity, like this one.",s4t:"Automations",s4d:"Reminders, phone alerts and integrations with Alexa, spreadsheets and other apps.",como:"How it works",p1t:"You share the idea",p1d:"Through the form below or on Discord.",p2t:"We agree",p2d:"I give you the quote and the deadline. Everything is negotiable.",p3t:"I build it",p3d:"And show it before delivery, to adjust whatever's needed.",p4t:"I deliver",p4d:"With support in the first days.",conth:"Request a quote",contp:"Got an idea for a game, Discord bot, system or site? Fill in the form or message me on Discord. Each project has its own quote, agreed with you.",fnome:"Your name",fcontato:"Your contact (Discord, email...)",fmsg:"What do you need?",fbtn:"Send request",fsending:"Sending...",fsent:"Sent",fok:"Message sent! I'll reply soon. You can also reach me on Discord: tom7d.",ffail:"Couldn't send right now. Reach me on Discord: tom7d.",st_ok:"Done",st_dev:"In progress",st_plan:"Planned",treino:"Play the demo",vercod:"View the code →",lock:"This site was made by Tom (Tom7D). The credits were removed, so the projects won't load."},
+ es:{navproj:"Proyectos",navserv:"Servicios",navcont:"Contacto",som:"Sonido de fondo",somon:"Sonido activado",somerr:"Sonido no disponible",herostatus:"En línea · creando con IA",herop:"Convierto ideas en juegos, bots y apps hablando con IA. Describo, pruebo, corrijo y repito hasta que funcione de verdad.",herover:"Ver proyectos",herohint:"Desliza hacia abajo ↓",projh:"Proyectos",projp:"Bots de Discord, apps y herramientas, todos creados con IA.",servh:"Servicios",servp:"Creo sistemas a medida con IA. Cuéntame la idea y la armo.",s1t:"Bots de Discord",s1d:"Puntos, fichaje, ranking, moderación, ausencias y panel de configuración.",s2t:"Sistemas web",s2d:"Paneles, agendas, controles y herramientas a medida que corren en el navegador.",s3t:"Sitios y portafolios",s3d:"Páginas con animaciones e identidad propia, como esta.",s4t:"Automatizaciones",s4d:"Recordatorios, avisos al móvil e integraciones con Alexa, hojas de cálculo y otras apps.",como:"Cómo funciona",p1t:"Cuentas la idea",p1d:"Por el formulario de abajo o por Discord.",p2t:"Acordamos",p2d:"Te paso el presupuesto y el plazo. Todo es negociable.",p3t:"Lo desarrollo",p3d:"Y lo muestro antes de entregar, para ajustar lo que haga falta.",p4t:"Entrego",p4d:"Con soporte los primeros días.",conth:"Pedir presupuesto",contp:"¿Tienes una idea de juego, bot de Discord, sistema o sitio? Rellena el formulario o escríbeme por Discord. Cada proyecto tiene su presupuesto, acordado contigo.",fnome:"Tu nombre",fcontato:"Tu contacto (Discord, correo...)",fmsg:"¿Qué necesitas?",fbtn:"Enviar solicitud",fsending:"Enviando...",fsent:"Enviado",fok:"¡Mensaje enviado! Respondo pronto. Si prefieres, escríbeme por Discord: tom7d.",ffail:"No pude enviar ahora. Escríbeme por Discord: tom7d.",st_ok:"Terminado",st_dev:"En curso",st_plan:"Planeado",treino:"Jugar la demo",vercod:"Ver el código →",lock:"Este sitio fue creado por Tom (Tom7D). Se quitaron los créditos, así que los proyectos no cargan."}
+};
+let lang=(()=>{try{const s=localStorage.getItem("lang");if(s&&T[s])return s;}catch(e){}const n=(navigator.language||"pt").slice(0,2).toLowerCase();return T[n]?n:"pt";})();
+window.__i18n={t:()=>T[lang]};
 // marca d'agua: os projetos so aparecem se o credito do rodape estiver intacto
 const credEl=document.getElementById("cred");
 const sig=[...(credEl?credEl.textContent.trim():"")].reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))>>>0,7);
 const ok=sig===1998168921;
 const grid=document.getElementById("grid");
-grid.innerHTML=ok?P.map((p,i)=>`<article class="card rv" style="--c:${p.c};transition-delay:${(i%2)*.1}s"><canvas class="viz" data-i="${i}" aria-hidden="true"></canvas><div class="top"><span class="n">0${i+1}</span><span class="tag ${S[p.s][1]}">${S[p.s][0]}</span></div><h3>${p.t}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul><div class="chips">${p.x.map(x=>`<span>${x}</span>`).join("")}</div>${p.demo?`<button class="demoBtn" type="button" id="abrirTreino">Jogar o treino</button>`:""}${p.l?`<a class="more" href="${p.l}">Ver o código →</a>`:""}</article>`).join(""):`<div class="lock">Este site foi criado por Tom (Tom7D). Os créditos foram removidos, então os projetos não carregam.</div>`;
+function renderGrid(){grid.innerHTML=ok?P.map((p,i)=>`<article class="card rv on" style="--c:${p.c}"><canvas class="viz" data-i="${i}" aria-hidden="true"></canvas><div class="top"><span class="n">0${i+1}</span><span class="tag ${SC[p.s]}">${T[lang]["st_"+p.s]}</span></div><h3>${p.t[lang]}</h3><p>${p.d[lang]}</p><ul>${p.f[lang].map(x=>`<li>${x}</li>`).join("")}</ul><div class="chips">${p.x.map(x=>`<span>${x}</span>`).join("")}</div>${p.demo?`<button class="demoBtn" type="button" id="abrirTreino">${T[lang].treino}</button>`:""}${p.l?`<a class="more" href="${p.l}">${T[lang].vercod}</a>`:""}</article>`).join(""):`<div class="lock">${T[lang].lock}</div>`;initViz();}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-k]").forEach(el=>{const v=T[lang][el.dataset.k];if(v!=null)el.textContent=v;});document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));const snd=document.getElementById("snd"),sx=document.getElementById("sndTxt");if(snd&&sx)sx.textContent=(snd.getAttribute("aria-pressed")==="true")?T[lang].somon:T[lang].som;const fb=document.getElementById("formBtn");if(fb&&!fb.disabled)fb.textContent=T[lang].fbtn;const fo=document.getElementById("formOk");if(fo&&fo.hidden)fo.textContent=T[lang].fok;renderGrid();}
+document.getElementById("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("lang",lang)}catch(_){}applyLang();});
 // aparecer ao rolar
 const rvs=document.querySelectorAll(".rv");
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});rvs.forEach(el=>io.observe(el))}else rvs.forEach(el=>el.classList.add("on"));
@@ -336,8 +362,8 @@ function drawOrb(t){
  ox.globalAlpha=1;
 }
 // animacoes de cada projeto
-const vz=[...document.querySelectorAll(".viz")],seen=new Set();
-if("IntersectionObserver" in window){const vo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));vz.forEach(c=>vo.observe(c))}else vz.forEach(c=>seen.add(c));
+const seen=new Set();let vizObs=null;
+function initViz(){if(vizObs)vizObs.disconnect();seen.clear();const vz=[...grid.querySelectorAll(".viz")];if("IntersectionObserver" in window){vizObs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));vz.forEach(c=>vizObs.observe(c))}else vz.forEach(c=>seen.add(c));}
 const ART=[
  (c,w,h,t,col)=>{const R=h*.36,a=t/1400;c.strokeStyle=col;c.lineWidth=2;c.beginPath();for(let k=0;k<=6;k++){const q=a+k*Math.PI/3,x=w/2+Math.cos(q)*R,y=h/2+Math.sin(q)*R;k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.beginPath();for(let k=0;k<=3;k++){const q=-a*1.3+k*2*Math.PI/3,x=w/2+Math.cos(q)*R*.55,y=h/2+Math.sin(q)*R*.55;k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.fillStyle=col;c.font="700 18px Unbounded,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(1+Math.floor(t/700)%20,w/2,h/2)},
  (c,w,h,t,col)=>{const n=9,P2=[];for(let k=0;k<n;k++)P2.push([w*(.1+.8*((k*.37+.1)%1))+Math.sin(t/900+k)*10,h*(.2+.6*((k*.61+.3)%1))+Math.cos(t/1100+k)*8]);c.strokeStyle="rgba(159,231,255,.25)";for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(Math.hypot(P2[a][0]-P2[b][0],P2[a][1]-P2[b][1])<w*.3){c.beginPath();c.moveTo(...P2[a]);c.lineTo(...P2[b]);c.stroke()}P2.forEach((p,k)=>{c.fillStyle=col;c.beginPath();c.arc(p[0],p[1],3+2*Math.max(0,Math.sin(t/300-k)),0,7);c.fill()})},
@@ -352,7 +378,7 @@ const $=id=>document.getElementById(id);
 const jan=$("janela");let pifPronto=null;
 function carregaPif(){if(!pifPronto)pifPronto=new Promise((ok,erro)=>{const sc=document.createElement("script");sc.src="pif-treino.js";sc.onload=ok;sc.onerror=erro;document.head.appendChild(sc)});return pifPronto}
 function fechaTreino(){jan.hidden=true;document.body.style.overflow="";try{window.PifTreino&&window.PifTreino.unmount()}catch(e){}}
-$("abrirTreino")?.addEventListener("click",async()=>{jan.hidden=false;document.body.style.overflow="hidden";$("winLoad").hidden=false;$("fecharTreino").focus();
+grid.addEventListener("click",async(e)=>{if(!e.target.closest("#abrirTreino"))return;jan.hidden=false;document.body.style.overflow="hidden";$("winLoad").hidden=false;$("fecharTreino").focus();
  try{await carregaPif();$("winLoad").hidden=true;window.PifTreino.mount($("pifHost"),fechaTreino)}catch(e){$("winLoad").textContent="Não deu pra carregar o jogo agora."}});
 $("fecharTreino").addEventListener("click",fechaTreino);
 jan.addEventListener("click",e=>{if(e.target===jan)fechaTreino()});
@@ -360,7 +386,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&!jan.hidden)fechaTreino()});
 // som de ar de fundo (gerado no navegador, so toca depois do clique)
 const sb=document.getElementById("snd"),st=document.getElementById("sndTxt");let ac=null,vol=null,on=false;
 function buildAudio(){ac=new (window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*4,buf=ac.createBuffer(2,len,ac.sampleRate);for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);let last=0;for(let i=0;i<len;i++){const wn=Math.random()*2-1;last=(last+.02*wn)/1.02;d[i]=last*3.5}}const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=700;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.07;lg.gain.value=450;lfo.connect(lg).connect(lp.frequency);vol=ac.createGain();vol.gain.value=0;src.connect(lp).connect(vol).connect(ac.destination);src.start();lfo.start()}
-sb.addEventListener("click",async()=>{try{if(!ac)buildAudio();on=!on;if(on){await ac.resume();vol.gain.setTargetAtTime(.35,ac.currentTime,.6)}else vol.gain.setTargetAtTime(0,ac.currentTime,.3);sb.setAttribute("aria-pressed",on);st.textContent=on?"Som ligado":"Som de fundo"}catch(e){st.textContent="Som indisponível"}});
+sb.addEventListener("click",async()=>{try{if(!ac)buildAudio();on=!on;if(on){await ac.resume();vol.gain.setTargetAtTime(.35,ac.currentTime,.6)}else vol.gain.setTargetAtTime(0,ac.currentTime,.3);sb.setAttribute("aria-pressed",on);st.textContent=on?T[lang].somon:T[lang].som}catch(e){st.textContent=T[lang].somerr}});
+applyLang();
 function loop(t){drawOrb(t);drawViz(t);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 }
@@ -372,14 +399,15 @@ requestAnimationFrame(loop);
 const form=document.getElementById("form"),ok=document.getElementById("formOk");
 form?.addEventListener("submit",async(e)=>{
   e.preventDefault();
-  const botao=form.querySelector("button");botao.disabled=true;botao.textContent="Enviando...";
+  const tr=(window.__i18n&&window.__i18n.t())||{};
+  const botao=form.querySelector("button");botao.disabled=true;botao.textContent=tr.fsending||"Enviando...";
   try{
     const r=await fetch(form.action,{method:"POST",headers:{Accept:"application/json"},body:new FormData(form)});
     if(!r.ok)throw 0;
-    form.reset();ok.hidden=false;botao.textContent="Enviado";
+    form.reset();ok.hidden=false;ok.textContent=tr.fok||"Mensagem enviada!";botao.textContent=tr.fsent||"Enviado";
   }catch(_){
-    botao.disabled=false;botao.textContent="Enviar pedido";
-    ok.hidden=false;ok.textContent="Não consegui enviar agora. Me chame no Discord: tom7d.";
+    botao.disabled=false;botao.textContent=tr.fbtn||"Enviar pedido";
+    ok.hidden=false;ok.textContent=tr.ffail||"Não consegui enviar agora. Me chame no Discord: tom7d.";
   }
 });
 const cp=document.getElementById("copiarDc");
