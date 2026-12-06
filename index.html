@@ -287,7 +287,7 @@ let W=0,H=0,dpr=1,rotY=0,rotX=.35,velY=.004,velX=0,drag=null,lastSY=scrollY;
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=orb.clientWidth;H=orb.clientHeight;orb.width=W*dpr;orb.height=H*dpr;ox.setTransform(dpr,0,0,dpr,0,0)}
 const ro=new ResizeObserver(size);ro.observe(orb);size();
 addEventListener("scroll",()=>{const d=scrollY-lastSY;lastSY=scrollY;velY+=d*.0006;velX+=d*.00008},{passive:true});
-addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||e.target.closest("a,button,p,h1,h2,h3,li,span,.card,.frame,nav"))return;drag={x:e.clientX,y:e.clientY};document.body.classList.add("grab");e.preventDefault()});
+addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||e.target.closest("a,button,p,h1,h2,h3,li,span,input,textarea,select,label,form,.card,.frame,nav,.serv,.passo,.dc"))return;drag={x:e.clientX,y:e.clientY};document.body.classList.add("grab");e.preventDefault()});
 addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};rotY+=dx*.008;rotX=Math.max(-1.2,Math.min(1.2,rotX+dy*.006));velY=dx*.008;velX=dy*.004});
 addEventListener("pointerup",()=>{drag=null;document.body.classList.remove("grab")});
 function proj(x,y,z,cY,sY,cX,sX){const x1=x*cY-z*sY,z1=x*sY+z*cY;return[x1,y*cX-z1*sX,y*sX+z1*cX]}
