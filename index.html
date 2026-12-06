@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfólio do Tom, vibe coder: bots, apps e jogos criados com IA.">
+<title>Portfólio do Tom</title>
+<meta name="author" content="Feito por Tom · Tom7D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: site pessoal futurista de quem cria com IA
+   IDEA a tela de um laboratório de IA: uma esfera de partículas viva no centro, tudo como painel de vidro escuro
+   PICTURE a esfera de IA girando (canvas), grande no topo; depois um vídeo que cresce até a tela cheia com o scroll
+   COLOUR fundo quase preto #05070c, tinta gelo #eef3ff, azul elétrico #3d7bff, gelo-ciano #9fe7ff, coral #ff6b57 para destaque
+   TYPE Unbounded (display) + Inter
+   LAYOUT laptop: esfera centralizada atrás do título; seção de vídeo fixa que cresce/encolhe; projetos em grade; celular: tudo empilhado */
+:root{--bg:#05070c;--ink:#eef3ff;--soft:#9aa3b8;--blue:#3d7bff;--ice:#9fe7ff;--coral:#ff6b57;--glass:rgba(255,255,255,.04);--edge:rgba(255,255,255,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) max(5vw,16px) 14px;background:rgba(5,7,12,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--edge);font-weight:500;font-size:15px}
+nav .logo{font-family:Unbounded,sans-serif;font-weight:700;margin-right:auto;text-decoration:none}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding-top:120px}
+#orb{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+section,footer{position:relative;z-index:1}
+.hero{cursor:grab}
+body.grab,body.grab *{cursor:grabbing!important;user-select:none}
+.hero .txt{position:relative;z-index:1;max-width:820px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ice);border:1px solid var(--edge);background:var(--glass);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+.status i{width:8px;height:8px;border-radius:50%;background:#4dff9a;box-shadow:0 0 10px #4dff9a;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.hero h1{font-size:clamp(38px,6.6vw,88px)}
+.hero p{font-size:clamp(17px,1.7vw,20px);color:#c9d2e6;max-width:36em;margin:22px auto 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--edge);background:var(--glass);transition:background .2s,transform .2s}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--soft);z-index:1}
+.zoom{height:280vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.frame{position:relative;width:40vw;height:40svh;border-radius:28px;overflow:hidden;border:1px solid var(--edge);background:#0a0f1c;will-change:width,height}
+.frame canvas,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,3vw,40px);background:linear-gradient(transparent,rgba(5,7,12,.85));}
+.frame .cap h2{font-size:clamp(22px,3.4vw,48px)}
+.frame .cap p{margin:6px 0 0;color:var(--soft);font-size:14px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:36px}
+.head h2{font-size:clamp(30px,4.2vw,56px)}
+.head p{margin:0;color:var(--soft);max-width:30em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{position:relative;background:rgba(10,14,26,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--edge);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:border-color .3s,transform .3s}
+.card:hover{border-color:rgba(159,231,255,.5);transform:translateY(-4px)}
+.card::before{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(var(--c),transparent 70%);opacity:.35}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative}
+.card .n{font-family:Unbounded,sans-serif;font-size:14px;color:var(--soft)}
+.tag{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap;border:1px solid}
+.t-ok{color:#4dff9a;border-color:rgba(77,255,154,.4)}.t-dev{color:var(--ice);border-color:rgba(159,231,255,.4)}.t-plan{color:var(--soft);border-color:var(--edge)}
+.card h3{font-size:24px;position:relative}
+.card p{margin:0;color:#c3cbdd;position:relative}
+.card ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chips span{font-size:13px;background:rgba(61,123,255,.16);color:#cfe0ff;padding:3px 10px;border-radius:8px}
+.card a.more{font-weight:700;color:var(--ice)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:0}
+.steps li{border-top:2px solid var(--blue);padding-top:18px}
+.steps b{display:block;font-family:Unbounded,sans-serif;font-size:20px;margin-bottom:6px}
+.steps span{color:var(--soft)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact h2{font-size:clamp(30px,4.2vw,56px)}
+.links{display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--edge);background:var(--glass);border-radius:16px;padding:16px 20px;text-decoration:none;font-weight:700}
+.links a:hover{border-color:rgba(159,231,255,.5)}
+.links a span{color:var(--soft);font-weight:500;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--edge);font-size:14px;color:var(--soft);padding-block:24px}
+.viz{display:block;width:calc(100% + 48px);height:130px;margin:-24px -24px 4px;border-bottom:1px solid var(--edge);background:rgba(0,0,0,.25)}
+#snd{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+#snd[aria-pressed=true]{border-color:var(--ice);color:var(--ice)}
+#snd .bars{display:inline-flex;gap:2px;align-items:end;height:14px}
+#snd .bars b{width:3px;height:4px;background:currentColor;border-radius:2px}
+#snd[aria-pressed=true] .bars b{animation:eq .9s infinite ease-in-out}
+#snd .bars b:nth-child(2){animation-delay:.2s}#snd .bars b:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:14px}}
+.demoBtn{font:inherit;font-weight:700;color:var(--bg);background:var(--ice);border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;align-self:flex-start}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(3,5,10,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;overflow:auto}
+[hidden]{display:none!important}
+.box{width:min(720px,100%);background:#0b101d;border:1px solid var(--edge);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mh h3{font-size:24px}
+.x{font:inherit;font-weight:700;background:var(--glass);color:var(--ink);border:1px solid var(--edge);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.note{color:var(--soft);font-size:14px;margin:6px 0 16px}
+.vals{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.vals span{font-weight:700;margin-right:4px}
+.chip{font:inherit;font-weight:700;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ice);color:var(--bg);border-color:var(--ice)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--edge)}
+.who b{font-size:17px}
+.who small{display:block;color:var(--soft)}
+.who .ab{font-size:12px;font-weight:700;color:var(--bg);background:#4dff9a;border-radius:6px;padding:1px 6px;margin-left:6px}
+.sal{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.pos{color:#4dff9a}.neg{color:var(--coral)}
+.opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.opts .win[aria-pressed=true]{background:#4dff9a;border-color:#4dff9a}
+.pote{display:flex;justify-content:space-between;gap:12px;font-weight:700;padding:14px 0;border-top:1px solid var(--edge)}
+.act{display:flex;flex-wrap:wrap;gap:10px}
+.act .btn{cursor:pointer;font:inherit;font-weight:700}
+.msg{color:var(--coral);font-size:14px;min-height:1.4em;margin:8px 0 0}
+.hist{color:var(--soft);font-size:14px;padding-left:20px;margin:14px 0 0;max-height:140px;overflow:auto}
+.box{width:min(860px,100%)}
+.bots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bot{border:1px solid var(--edge);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.bot.on{border-color:var(--ice);box-shadow:0 0 0 1px var(--ice) inset}
+.bot b{display:block}
+.bot small{color:var(--soft);display:block}
+.backs{display:flex;margin-top:6px;height:22px}
+.backs i{width:14px;height:22px;border-radius:3px;background:linear-gradient(135deg,#3d7bff,#1b3a8a);border:1px solid rgba(255,255,255,.35);margin-right:-6px}
+.centro{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;padding:18px 0}
+.pilha{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--soft);background:none;border:0;color:inherit;font:inherit;padding:0}
+.pilha span{color:var(--soft);font-size:13px}
+button.pilha{cursor:pointer}
+button.pilha:disabled{cursor:default;opacity:.85}
+.verso{width:58px;height:82px;border-radius:8px;background:repeating-linear-gradient(45deg,#1b3a8a 0 6px,#3d7bff 6px 12px);border:2px solid rgba(255,255,255,.5)}
+.cd{width:min(58px,8.6vw);aspect-ratio:58/82;border-radius:8px;background:#f4f6fb;color:#12131a;display:grid;place-items:center;font-weight:800;font-size:clamp(13px,2.4vw,18px);line-height:1;border:2px solid transparent;position:relative;padding:0;font-family:Inter,sans-serif}
+.cd em{font-style:normal;display:block;font-size:1.1em}
+.cd.r{color:#d62839}
+.cd.big{width:58px}
+button.cd{cursor:pointer;transition:transform .15s}
+button.cd:hover:not(:disabled){transform:translateY(-6px);border-color:var(--coral)}
+button.cd:disabled{cursor:default}
+.cd.novo{border-color:#4dff9a}
+.mao{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px 0}
+.info{text-align:center;min-height:1.6em;font-weight:600;margin:0}
+.info.ok{color:#4dff9a}
+.barra{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.barra .btn{cursor:pointer;font:inherit;font-weight:700;min-height:44px}
+.voce{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--edge);padding-top:12px;font-weight:700}
+.aposta{border:1px solid var(--edge);border-radius:14px;padding:14px;display:grid;gap:10px;margin:12px 0}
+.aposta .linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:560px){.bots{grid-template-columns:1fr}.bot{display:flex;justify-content:space-between;align-items:center;gap:8px}.backs{margin:0}}
+.janela{position:fixed;inset:0;z-index:60;background:rgba(3,5,10,.82);display:grid;place-items:center;padding:16px}
+.win{width:min(1100px,100%);height:min(92svh,900px);background:#0b101d;border:1px solid var(--edge);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.win-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--edge)}
+.win-top b{font-family:Unbounded,sans-serif;font-size:15px}
+.win-x{width:44px;height:44px;border-radius:12px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.win-x:hover{background:var(--coral);border-color:var(--coral)}
+.win-body{flex:1;overflow:auto;background:#f4f1e8;position:relative}
+.win-load{position:absolute;inset:0;display:grid;place-items:center;color:#1b402d;font-weight:700}
+@media(max-width:600px){.janela{padding:0}.win{height:100svh;border-radius:0}}
+.lock{padding:20px;border:1px solid var(--coral);border-radius:16px;color:var(--coral)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid,.steps,.contact .in{grid-template-columns:1fr}nav a:not(.logo){font-size:14px}.zoom{height:220vh}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.status i{animation:none}html{scroll-behavior:auto}}
+.servgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:44px}
+.serv{background:var(--glass);border:1px solid var(--edge);border-radius:18px;padding:22px}
+.serv h3{font-size:20px;margin:0 0 6px}
+.serv p{margin:0;color:var(--soft)}
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:p}
+.passo{border-top:2px solid var(--ice);padding-top:14px;counter-increment:p}
+.passo b{display:block;font-family:Unbounded,sans-serif;font-weight:700;font-size:16px;margin-bottom:4px}
+.passo b::before{content:counter(p) ". "}
+.passo span{color:var(--soft);font-size:15px}
+.form{display:grid;gap:12px}
+.form label{font-size:14px;color:var(--soft);margin-bottom:4px}
+.form input,.form textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--edge);background:#0a0e18;color:var(--ink);min-height:48px}
+.form textarea{min-height:120px;resize:vertical}
+.form button{font:inherit;font-weight:700;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ice);color:var(--bg);cursor:pointer;justify-self:start}
+.form .ok{color:#4dff9a;font-weight:600}
+.dc{display:flex;align-items:center;gap:10px;border:1px solid var(--edge);background:var(--glass);border-radius:16px;padding:14px 18px;font-weight:700}
+.dc button{font:inherit;font-weight:700;margin-left:auto;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--edge);background:#161c2c;color:var(--ink);cursor:pointer}
+@media(max-width:640px){.servgrid,.passos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#topo">Tom.dev</a>
+  <a href="#projetos">Projetos</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#contato">Contato</a>
+  <button id="snd" type="button" aria-pressed="false"><span class="bars"><b></b><b></b><b></b></span><span id="sndTxt">Som de fundo</span></button>
+</nav>
+
+<canvas id="orb" aria-hidden="true"></canvas>
+<section class="hero band" id="topo">
+  <div class="txt">
+    <div class="status"><i></i>Online · criando com IA</div>
+    <h1>Tom, vibe coder</h1>
+    <p>Eu transformo ideias em jogos, bots e apps conversando com IA. Descrevo, testo, corrijo e repito até funcionar de verdade.</p>
+    <div class="cta">
+      <a class="btn main" href="#projetos">Ver projetos</a>
+      <a class="btn" href="https://github.com/Tom7D">GitHub</a>
+    </div>
+  </div>
+  <div class="hint">Role pra baixo ↓</div>
+</section>
+
+<section class="band" id="projetos">
+  <div class="in">
+    <div class="head rv">
+      <h2>Projetos</h2>
+      <p>Bots de Discord, apps e ferramentas, todos criados com IA.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="servicos">
+  <div class="in">
+    <div class="head rv"><h2>Serviços</h2><p>Crio sistemas sob medida com IA. Me conta a ideia e eu monto.</p></div>
+    <div class="servgrid">
+      <div class="serv rv"><h3>Bots de Discord</h3><p>Pontos, bate-ponto, ranking, moderação, ausências e painel de configuração.</p></div>
+      <div class="serv rv"><h3>Sistemas web</h3><p>Painéis, agendamentos, controles e ferramentas sob medida, que rodam no navegador.</p></div>
+      <div class="serv rv"><h3>Sites e portfólios</h3><p>Páginas com animações e identidade própria, como esta.</p></div>
+      <div class="serv rv"><h3>Automações</h3><p>Lembretes, avisos no celular e integrações com Alexa, planilhas e outros apps.</p></div>
+    </div>
+    <div class="head rv"><h2 style="font-size:clamp(22px,3vw,30px)">Como funciona</h2></div>
+    <div class="passos">
+      <div class="passo rv"><b>Você conta a ideia</b><span>Pelo formulário aqui embaixo ou pelo Discord.</span></div>
+      <div class="passo rv"><b>Combinamos</b><span>Eu passo o orçamento e o prazo. Tudo é negociável.</span></div>
+      <div class="passo rv"><b>Desenvolvo</b><span>E mostro antes de entregar, pra ajustar o que precisar.</span></div>
+      <div class="passo rv"><b>Entrego</b><span>Com suporte nos primeiros dias.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contato">
+  <div class="in rv">
+    <div>
+      <h2>Pedir orçamento</h2>
+      <p style="color:var(--soft);max-width:30em">Tem uma ideia de jogo, bot de Discord, sistema ou site? Preencha ao lado ou me chame no Discord. Cada projeto tem um orçamento próprio, combinado com você.</p>
+      <div class="links" style="margin-top:16px">
+        <a href="https://github.com/Tom7D">GitHub <span>Tom7D</span></a>
+      </div>
+      <div class="dc" style="margin-top:12px">Discord: <b>tom7d</b><button type="button" id="copiarDc">Copiar</button></div>
+    </div>
+    <form class="form" id="form" action="https://formspree.io/f/mljneone" method="POST">
+      <div><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" required maxlength="80"></div>
+      <div><label for="f-contato">Seu contato (Discord, e-mail...)</label><input id="f-contato" name="contato" required maxlength="120"></div>
+      <div><label for="f-msg">O que você precisa?</label><textarea id="f-msg" name="mensagem" required maxlength="2000"></textarea></div>
+      <button type="submit">Enviar pedido</button>
+      <p class="ok" id="formOk" hidden>Mensagem enviada! Logo eu respondo. Se preferir, me chame no Discord: tom7d.</p>
+    </form>
+  </div>
+</section>
+
+<div class="janela" id="janela" hidden role="dialog" aria-modal="true" aria-label="Pif da Mesa, modo treino">
+  <div class="win">
+    <div class="win-top"><b>Pif da Mesa · treino</b><button class="win-x" type="button" id="fecharTreino" aria-label="Fechar">×</button></div>
+    <div class="win-body" id="winBody"><div class="win-load" id="winLoad">Carregando o jogo...</div><div id="pifHost"></div></div>
+  </div>
+</div>
+
+<footer class="band"><div class="in"><span id="cred">Feito por Tom · Tom7D</span> · © 2026</div></footer>
+
+<script>
+{
+const P=[
+ {t:"Kronix",a:1,s:"ok",c:"#3d7bff",d:"Bot de Discord com sistema de pontos, bate-ponto por horas em call, ausências e moderação, tudo configurável por um painel com botões.",f:["Pontos com ranking por semana e mês, histórico e botão Desfazer","Cargos automáticos por pontos, até 10 níveis","Bate-ponto por horas em calls liberadas, que também viram pontos","Sistema de ausências com aprovação dos responsáveis","Mute temporário, verificação de membros e alertas de erro","Painel /config com três níveis de cargo de controle"],x:["discord.js","SQLite","Square Cloud"],l:"https://github.com/Tom7D/kronix"},
+ {t:"Pif da Mesa",a:2,demo:1,s:"ok",c:"#4dff9a",d:"App Android pra organizar partidas de Pif com os amigos. O celular vira a mesa, registra as rodadas e só anota os valores.",f:["Mesa no celular com as regras da casa","Rodízio de quem abre e histórico das rodadas","Modo treino com cartas de verdade contra robôs","APK gerado pelo GitHub Actions"],x:["React","Android","GitHub Actions"],l:"https://github.com/Tom7D/Pif"},
+ {t:"Nina, assistente na Alexa",a:3,s:"ok",c:"#9fe7ff",d:"Assistente pessoal que conversa pela Alexa e manda avisos no celular. Ela pergunta a escala do trabalho e agenda os avisos sozinha.",f:["Pergunta a escala do trabalho e entende a resposta com IA","Avisa antes do turno, com previsão do tempo","Fala pela Alexa em casa e manda pro celular quando você sai","Alongamentos guiados por voz, hábitos e contas","Custo zero, roda nos planos grátis"],x:["Alexa","Gemini","Apps Script"],l:"https://github.com/Tom7D/nina-assistente"},
+ {t:"Clipador de Live",a:5,s:"dev",c:"#ff8fd1",d:"Marque os melhores momentos durante a live e baixe só esses trechos do YouTube depois, já cortados em MP4.",f:["Botão CLIPAR no PC e no celular (atalho C)","Streamer e moderadores clipam juntos, com senha","Escolhe quantos segundos antes e depois","Baixa só os trechos, sem baixar a live inteira","Em breve: IA sugerindo os melhores momentos"],x:["Node.js","yt-dlp","ffmpeg"],l:"https://github.com/Tom7D/clipador-de-live"}
+];
+const S={ok:["Concluído","t-ok"],dev:["Em andamento","t-dev"],plan:["Planejado","t-plan"]};
+// marca d'agua: os projetos so aparecem se o credito do rodape estiver intacto
+const credEl=document.getElementById("cred");
+const sig=[...(credEl?credEl.textContent.trim():"")].reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))>>>0,7);
+const ok=sig===1998168921;
+const grid=document.getElementById("grid");
+grid.innerHTML=ok?P.map((p,i)=>`<article class="card rv" style="--c:${p.c};transition-delay:${(i%2)*.1}s"><canvas class="viz" data-i="${i}" aria-hidden="true"></canvas><div class="top"><span class="n">0${i+1}</span><span class="tag ${S[p.s][1]}">${S[p.s][0]}</span></div><h3>${p.t}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul><div class="chips">${p.x.map(x=>`<span>${x}</span>`).join("")}</div>${p.demo?`<button class="demoBtn" type="button" id="abrirTreino">Jogar o treino</button>`:""}${p.l?`<a class="more" href="${p.l}">Ver o código →</a>`:""}</article>`).join(""):`<div class="lock">Este site foi criado por Tom (Tom7D). Os créditos foram removidos, então os projetos não carregam.</div>`;
+// aparecer ao rolar
+const rvs=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});rvs.forEach(el=>io.observe(el))}else rvs.forEach(el=>el.classList.add("on"));
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// esfera de IA
+// planeta de IA: gira sozinho, gira com o scroll e da pra arrastar com o mouse
+const orb=document.getElementById("orb"),ox=orb.getContext("2d");
+const N=1400,pts=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996,x=Math.cos(a)*r,z=Math.sin(a)*r;const land=Math.sin(x*3.1+1)*Math.cos(y*4.3)+Math.sin(z*5.2+y*2)*.7>.35;pts.push([x,y,z,land])}
+const RING=[];for(let i=0;i<260;i++){const a=i/260*Math.PI*2,r=1.55+((i*.618)%1)*.28;RING.push([Math.cos(a)*r,Math.sin(a)*r,(i*.37)%1])}
+let W=0,H=0,dpr=1,rotY=0,rotX=.35,velY=.004,velX=0,drag=null,lastSY=scrollY;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=orb.clientWidth;H=orb.clientHeight;orb.width=W*dpr;orb.height=H*dpr;ox.setTransform(dpr,0,0,dpr,0,0)}
+const ro=new ResizeObserver(size);ro.observe(orb);size();
+addEventListener("scroll",()=>{const d=scrollY-lastSY;lastSY=scrollY;velY+=d*.0006;velX+=d*.00008},{passive:true});
+addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||e.target.closest("a,button,p,h1,h2,h3,li,span,.card,.frame,nav"))return;drag={x:e.clientX,y:e.clientY};document.body.classList.add("grab");e.preventDefault()});
+addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};rotY+=dx*.008;rotX=Math.max(-1.2,Math.min(1.2,rotX+dy*.006));velY=dx*.008;velX=dy*.004});
+addEventListener("pointerup",()=>{drag=null;document.body.classList.remove("grab")});
+function proj(x,y,z,cY,sY,cX,sX){const x1=x*cY-z*sY,z1=x*sY+z*cY;return[x1,y*cX-z1*sX,y*sX+z1*cX]}
+function drawOrb(t){
+ if(!drag){rotY+=velY;rotX+=velX;velY+=(.0035-velY)*.03;velX*=.92;rotX+=(.35-rotX)*.01}
+ ox.clearRect(0,0,W,H);
+ const p=Math.min(1,scrollY/innerHeight),wide=W>700;
+ const cx=W/2+(wide?p*W*.3:0),cy=H/2+(wide?0:p*H*.15),R=Math.min(W,H)*.27*(1-p*(wide?.4:.2));
+ ox.globalAlpha=1-p*(wide?.45:.7);
+ const cY=Math.cos(rotY),sY=Math.sin(rotY),cX=Math.cos(rotX),sX=Math.sin(rotX);
+ const g=ox.createRadialGradient(cx,cy,R*.8,cx,cy,R*1.9);g.addColorStop(0,"rgba(61,123,255,.35)");g.addColorStop(1,"rgba(5,7,12,0)");ox.fillStyle=g;ox.beginPath();ox.arc(cx,cy,R*1.9,0,7);ox.fill();
+ const ring=RING.map(r=>{const tilt=.45,a=t/9000;const x=r[0]*Math.cos(a)-r[1]*Math.sin(a),zz=r[0]*Math.sin(a)+r[1]*Math.cos(a);return[...proj(x,zz*Math.sin(tilt),zz*Math.cos(tilt),cY,sY,cX,sX),r[2]]});
+ const dot=(q,col,s)=>{const k=2.8/(2.8+q[2]);ox.fillStyle=col;ox.fillRect(cx+q[0]*R*k-s/2,cy+q[1]*R*k-s/2,s,s)};
+ ring.forEach(q=>{if(q[2]>0)dot(q,`rgba(159,231,255,${.15+q[3]*.3})`,1.6)});
+ const b=ox.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);b.addColorStop(0,"#1b3a8a");b.addColorStop(.7,"#0b1638");b.addColorStop(1,"#060b1c");ox.fillStyle=b;ox.beginPath();ox.arc(cx,cy,R,0,7);ox.fill();
+ for(const pt of pts){const q=proj(pt[0],pt[1],pt[2],cY,sY,cX,sX);if(q[2]>.05)continue;const d=Math.min(1,-q[2]+.2),light=Math.max(.2,(-q[0]*.4-q[1]*.5-q[2]*.6+.6));
+  dot(q,pt[3]?`rgba(159,231,255,${.35+light*.6*d})`:`rgba(61,123,255,${.12+light*.35*d})`,pt[3]?2.2:1.4)}
+ ox.strokeStyle="rgba(159,231,255,.35)";ox.lineWidth=1.5;ox.beginPath();ox.arc(cx,cy,R,0,7);ox.stroke();
+ ring.forEach(q=>{if(q[2]<=0)dot(q,`rgba(159,231,255,${.35+q[3]*.5})`,2)});
+ ox.globalAlpha=1;
+}
+// animacoes de cada projeto
+const vz=[...document.querySelectorAll(".viz")],seen=new Set();
+if("IntersectionObserver" in window){const vo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));vz.forEach(c=>vo.observe(c))}else vz.forEach(c=>seen.add(c));
+const ART=[
+ (c,w,h,t,col)=>{const R=h*.36,a=t/1400;c.strokeStyle=col;c.lineWidth=2;c.beginPath();for(let k=0;k<=6;k++){const q=a+k*Math.PI/3,x=w/2+Math.cos(q)*R,y=h/2+Math.sin(q)*R;k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.beginPath();for(let k=0;k<=3;k++){const q=-a*1.3+k*2*Math.PI/3,x=w/2+Math.cos(q)*R*.55,y=h/2+Math.sin(q)*R*.55;k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.fillStyle=col;c.font="700 18px Unbounded,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(1+Math.floor(t/700)%20,w/2,h/2)},
+ (c,w,h,t,col)=>{const n=9,P2=[];for(let k=0;k<n;k++)P2.push([w*(.1+.8*((k*.37+.1)%1))+Math.sin(t/900+k)*10,h*(.2+.6*((k*.61+.3)%1))+Math.cos(t/1100+k)*8]);c.strokeStyle="rgba(159,231,255,.25)";for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(Math.hypot(P2[a][0]-P2[b][0],P2[a][1]-P2[b][1])<w*.3){c.beginPath();c.moveTo(...P2[a]);c.lineTo(...P2[b]);c.stroke()}P2.forEach((p,k)=>{c.fillStyle=col;c.beginPath();c.arc(p[0],p[1],3+2*Math.max(0,Math.sin(t/300-k)),0,7);c.fill()})},
+ (c,w,h,t,col)=>{for(let k=0;k<4;k++){const x=w/2+(k-1.5)*38,y=h/2+Math.sin(t/500+k)*12;c.save();c.translate(x,y);c.rotate(Math.sin(t/800+k)*.25);c.fillStyle="rgba(255,255,255,.06)";c.strokeStyle=col;c.lineWidth=1.5;c.fillRect(-18,-26,36,52);c.strokeRect(-18,-26,36,52);c.restore()}},
+ (c,w,h,t,col)=>{for(let k=0;k<4;k++){const r=((t/30+k*25)%100)/100;c.strokeStyle=`rgba(159,231,255,${1-r})`;c.lineWidth=2;c.beginPath();c.arc(w/2,h/2,8+r*h*.6,0,7);c.stroke()}c.fillStyle=col;c.beginPath();c.arc(w/2,h/2,8,0,7);c.fill()},
+ (c,w,h,t,col)=>{const n=7;for(let k=0;k<n;k++){const v=.3+.7*Math.abs(Math.sin(t/900+k*.6)),bh=(h-24)*v,x=w/2+(k-n/2)*22;c.fillStyle=k%2?col:"rgba(255,255,255,.18)";c.fillRect(x,h-12-bh,16,bh)}},
+ (c,w,h,t,col)=>{c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=1.5;c.beginPath();for(let x=0;x<=w;x+=3){const y=h/2+Math.sin(x/9+t/120)*Math.sin(x/60+t/900)*h*.3;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();const cx=(t/12)%(w+80)-40;c.fillStyle=col;c.globalAlpha=.25;c.fillRect(cx,10,60,h-20);c.globalAlpha=1;c.fillRect(cx,10,2,h-20);c.fillRect(cx+58,10,2,h-20)}
+];
+function drawViz(t){seen.forEach(cv=>{const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}const c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);const i=+cv.dataset.i;ART[P[i].a](c,w,h,t,P[i].c)})}
+const $=id=>document.getElementById(id);
+// janela do treino do Pif (o jogo so carrega quando abre)
+const jan=$("janela");let pifPronto=null;
+function carregaPif(){if(!pifPronto)pifPronto=new Promise((ok,erro)=>{const sc=document.createElement("script");sc.src="pif-treino.js";sc.onload=ok;sc.onerror=erro;document.head.appendChild(sc)});return pifPronto}
+function fechaTreino(){jan.hidden=true;document.body.style.overflow="";try{window.PifTreino&&window.PifTreino.unmount()}catch(e){}}
+$("abrirTreino")?.addEventListener("click",async()=>{jan.hidden=false;document.body.style.overflow="hidden";$("winLoad").hidden=false;$("fecharTreino").focus();
+ try{await carregaPif();$("winLoad").hidden=true;window.PifTreino.mount($("pifHost"),fechaTreino)}catch(e){$("winLoad").textContent="Não deu pra carregar o jogo agora."}});
+$("fecharTreino").addEventListener("click",fechaTreino);
+jan.addEventListener("click",e=>{if(e.target===jan)fechaTreino()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!jan.hidden)fechaTreino()});
+// som de ar de fundo (gerado no navegador, so toca depois do clique)
+const sb=document.getElementById("snd"),st=document.getElementById("sndTxt");let ac=null,vol=null,on=false;
+function buildAudio(){ac=new (window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*4,buf=ac.createBuffer(2,len,ac.sampleRate);for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);let last=0;for(let i=0;i<len;i++){const wn=Math.random()*2-1;last=(last+.02*wn)/1.02;d[i]=last*3.5}}const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=700;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.07;lg.gain.value=450;lfo.connect(lg).connect(lp.frequency);vol=ac.createGain();vol.gain.value=0;src.connect(lp).connect(vol).connect(ac.destination);src.start();lfo.start()}
+sb.addEventListener("click",async()=>{try{if(!ac)buildAudio();on=!on;if(on){await ac.resume();vol.gain.setTargetAtTime(.35,ac.currentTime,.6)}else vol.gain.setTargetAtTime(0,ac.currentTime,.3);sb.setAttribute("aria-pressed",on);st.textContent=on?"Som ligado":"Som de fundo"}catch(e){st.textContent="Som indisponível"}});
+function loop(t){drawOrb(t);drawViz(t);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+
+<script>
+// Formulário de orçamento: envia pro Formspree (que encaminha pro e-mail do Tom, sem mostrá-lo).
+{
+const form=document.getElementById("form"),ok=document.getElementById("formOk");
+form?.addEventListener("submit",async(e)=>{
+  e.preventDefault();
+  const botao=form.querySelector("button");botao.disabled=true;botao.textContent="Enviando...";
+  try{
+    const r=await fetch(form.action,{method:"POST",headers:{Accept:"application/json"},body:new FormData(form)});
+    if(!r.ok)throw 0;
+    form.reset();ok.hidden=false;botao.textContent="Enviado";
+  }catch(_){
+    botao.disabled=false;botao.textContent="Enviar pedido";
+    ok.hidden=false;ok.textContent="Não consegui enviar agora. Me chame no Discord: tom7d.";
+  }
+});
+const cp=document.getElementById("copiarDc");
+cp?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("tom7d");cp.textContent="Copiado!";setTimeout(()=>cp.textContent="Copiar",1500);}catch(_){cp.textContent="tom7d";}});
+}
+</script>
+
+</body>
+</html>
